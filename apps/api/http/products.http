@@ -1,0 +1,41 @@
+### Создать товар
+POST {{api}}/products
+Cookie: {{adminCookie}}
+Content-Type: application/json
+
+{
+  "name": "Керамическая кружка",
+  "description": "Объём 350 мл",
+  "priceMinor": 129900,
+  "imageUrl": "https://example.test/mug.jpg"
+}
+
+> {%
+    client.global.set("productId", response.body.id);
+%}
+
+### Изменить цену и убрать изображение
+PATCH {{api}}/products/{{productId}}
+Cookie: {{adminCookie}}
+Content-Type: application/json
+
+{
+  "priceMinor": 119900,
+  "imageUrl": null
+}
+
+### Получить каталог
+GET {{api}}/products
+Cookie: {{customerCookie}}
+
+### Получить товар
+GET {{api}}/products/{{productId}}
+Cookie: {{customerCookie}}
+
+### Проверить запрет на удаление для покупателя (403)
+DELETE {{api}}/products/{{productId}}
+Cookie: {{customerCookie}}
+
+### Удалить товар
+DELETE {{api}}/products/{{productId}}
+Cookie: {{adminCookie}}

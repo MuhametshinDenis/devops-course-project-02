@@ -1,0 +1,12 @@
+### Создать администратора в пустой базе
+POST {{api}}/init
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+### Получить профиль покупателя
+GET {{api}}/me
+Cookie: __Host-sid=oQ0MSQz1ZxmvM1D-DVz9Zqd4Z1OEgOlhh5kbM3Swvtw; Path=/; Max-Age=604800; Expires=Sat, 02 Jan 2027 15:01:20 GMT; Secure; HttpOnly; SameSite=Lax

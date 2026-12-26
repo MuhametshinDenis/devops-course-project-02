@@ -1,0 +1,53 @@
+# Gradle, сборка и отчёты Checkstyle, PMD, Spotless и тестов
+/.gradle/
+/.kotlin/
+/build/
+/out/
+/bin/
+*.class
+!/gradle/wrapper/gradle-wrapper.jar
+
+# Локальные настройки API и HTTP Client
+.env
+.env.*
+!.env.example
+!.env.*.example
+http-client.private.env.json
+*.http-client.cookies
+cookies.txt
+/.http-client/
+
+# Диагностика JVM и логи
+*.log
+*.hprof
+*.jfr
+hs_err_pid*
+replay_pid*
+
+# Служебные файлы Spring Initializr
+/HELP.md
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/

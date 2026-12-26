@@ -1,0 +1,7 @@
+### Завершить сессию администратора
+POST {{api}}/auth/sign-out
+Cookie: {{adminCookie}}
+
+### Завершить сессию покупателя
+POST {{api}}/auth/sign-out
+Cookie: {{customerCookie}}

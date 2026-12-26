@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: api
+  config:
+    import:
+      - optional:file:../../.env[.properties]
+      - optional:file:.env[.properties]
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: ${APPLICATION_API_PORT:8000}
+  forward-headers-strategy: none
+springdoc:
+  default-produces-media-type: application/json
+  api-docs:
+    path: /docs-json
+    version: openapi_3_0
+  swagger-ui:
+    path: /docs

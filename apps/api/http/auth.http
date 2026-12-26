@@ -1,0 +1,27 @@
+### Войти администратором
+# @no-cookie-jar
+POST {{api}}/auth/sign-in
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+> {%
+    client.global.set("adminCookie", response.headers.valueOf("Set-Cookie").split(";")[0]);
+%}
+
+### Зарегистрировать покупателя
+# @no-cookie-jar
+POST {{api}}/auth/sign-up
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{password}}"
+}
+
+> {%
+    client.global.set("customerCookie", response.headers.valueOf("Set-Cookie").split(";")[0]);
+%}
